@@ -1,5 +1,7 @@
 import json
 
+from unittest.mock import patch
+
 from pathlib import Path
 
 from contextlib import contextmanager
@@ -212,14 +214,14 @@ class Display():
                     (0, 0, 0, 2)
                 )
             )
-            try:
-                row_num = self.read('\n Enter row number to pick>   ').strip()
-            except (EOFError, KeyboardInterrupt):
-                return None
-            return (
-                int(row_num) if row_num.isdigit() and int(row_num) < len(rows)
-                else None
-            )
+        try:
+            row_num = self.read('\n Enter row number to pick>   ').strip()
+        except (EOFError, KeyboardInterrupt):
+            return None
+        return (
+            int(row_num) if row_num.isdigit() and int(row_num) < len(rows)
+            else None
+        )
 
 display = Display()
 
@@ -231,3 +233,6 @@ if __name__ == "__main__":
     display.resumed(messages, label="demo")
 
     display.replay(messages)
+
+    with patch.object(display, 'read', return_value='1'):
+        print(display.pick_idx("pick a row", ["row 1", "row 2", "row 3"]))
