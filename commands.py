@@ -3,7 +3,7 @@ from .display import display
 from . import session
 
 
-COMMANDS = {
+COMMANDS_HELP_TEXT = {
     '/sessions': 'open a previous session',
     '/goto': 'go back to the previous step',
 }
@@ -52,6 +52,13 @@ def cmd_handler(command, messages):
         return sessions(messages)
     if command == '/goto':
         return goto(messages)
+    display.note(
+        "\n".join(
+            f"{cmd_name} - {help_text}"
+            for cmd_name, help_text in COMMANDS_HELP_TEXT.items()
+        )
+    )
+    return messages
 
 
 if __name__ == "__main__":

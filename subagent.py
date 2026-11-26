@@ -51,7 +51,7 @@ def subagent(description: str) -> str:
     from .compress import remove_tool_output
     from .tools import execute_tool_call
 
-    display.show_context(description)
+    display.show_context(description, "#7aa2f7", "subagent's context")
 
     messages = [
         {"role": "system", "content": SUBAGENT_SYSTEM_PROMPT},

@@ -80,6 +80,12 @@ def write_todos(todos):
     TODOS[:] = todos
     return todos_prompt() or "Todo list cleared."
 
+def active_form():
+    for todo in TODOS:
+        if todo["status"] == "in_progress":
+            return todo["activeForm"]
+    return "thinking"
+
 def bash(command):
     """Run a shell command and return its combined stdout and stderr."""
     try:

@@ -12,9 +12,11 @@ from prompt_toolkit.history import FileHistory
 from prompt_toolkit.styles import Style
 
 from rich.console import Console, Group
+from rich.json import JSON
 from rich.padding import Padding
 from rich.panel import Panel
 from rich.rule import Rule
+from rich.table import Table
 from rich.text import Text
 from rich.markdown import Markdown
 
@@ -66,19 +68,47 @@ class Display():
             return False
         return answer.lower().startswith("y")
 
-    def show_context(self, context):
+    def show_context(self, context, style, title=None):
         self.console.print(
             Padding(
                 Panel(
                     Text(context.strip(), style=MUTED),
-                    title=Text("subagent's context", style=f"bold {ACCENT}"),
+                    title=Text(title, style=style) if title else None,
                     title_align="left",
-                    border_style=ACCENT,
+                    border_style=style,
                     padding=(0, 1),
                 ),
                 (1, 2, 0, 4),
             )
         )
+
+    def full_response(self, data):
+        self.console.print(
+            Padding(
+                Panel(
+                    JSON.from_data(data),
+                    title=Text("raw response", style=f"italic {MUTED}"),
+                    title_align="left",
+                    border_style=TOOL,
+                    padding=(0, 1),
+                ),
+                (1, 2, 0, 2),
+            )
+        )
+
+    def summary(self):
+        if not self.agg_stats:
+            return
+
+        table = Table.grid(padding=(0, 2))
+        table.add_column(style=MUTED)
+        table.add_column(style=f"bold {ACCENT}", justify="right")
+        for key, value in self.agg_stats.items():
+            table.add_row(key.replace("_", " "), f"{value:,}")
+
+        self.console.print(Padding(table, (1, 2)))
+        self.console.print(Rule(style=MUTED))
+        self.console.print()
 
     @contextmanager
     def loading(self, label='working...'):
