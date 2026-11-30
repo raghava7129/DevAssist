@@ -49,7 +49,7 @@ def main():
 
         while True:
             injection = state_msg()
-            display.show_context(injection["content"])
+            display.show_context(injection["content"], "#7aa2f7")
 
             if compress.remove_tool_output(messages):
                 display.note("dropped old tool output to make this request fit")

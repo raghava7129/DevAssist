@@ -79,17 +79,12 @@ model, set it in `.env`:
 model=your-model-name
 ```
 
-### 4. Run the current harness entry point
+### 4. Run the agent
 
 ```bash
-cd ..
-python -m DevAssist.llm
+export PYTHONPATH=$(dirname "$PWD")
+python -m DevAssist.agent
 ```
-
-You will be prompted for a request. The current entry point performs a model
-call and executes the first tool call returned by the model, which makes it a
-simple starting point for extending the harness into a longer interactive
-agent loop.
 
 ## Configuration
 
